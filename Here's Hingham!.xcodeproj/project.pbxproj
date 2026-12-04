@@ -24,11 +24,15 @@
 /* Begin PBXFileReference section */
 		7E0A228E30703CAF002FB2CF /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7E0C0B2F30857CCD009AF630 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
+		7E0CE2B730A2550E0009DD60 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
+		7E12B61A30A69A6F00891209 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7E1C24D8306BF2A70011426A /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7E1C2510306C47B30011426A /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = SOURCE_ROOT; };
 		7E271662306977B8005AD373 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
+		7E2C26D330BDEC4E0010AAFB /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7E30AFEA3068488600C38046 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7E33980E30926DC300BB6CCB /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
+		7E34AA8330A60755002C1CA9 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7E3BB6283082713800702C52 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7E3CA2103082A3F40002B6A0 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7E4F59793069897E00DAA80D /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
@@ -47,11 +51,13 @@
 		7E9D007330852CF800E7255F /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EA148C5306C551100D0F08D /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EA3EE90308A608500C366D3 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
+		7EA7441830BCF406005E338C /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EAC8634306D4E9B00E0375A /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EB7D643306701010043E42A /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EBE482A3071407500479E93 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EBF239B3086E8140095C433 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EBF4371306FE76F00D4DAA8 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
+		7EC08A6F30BB253D004C3E94 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EC2E11D3082607B0035802B /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EC67FA8308AD18D00D257E9 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EC6AC6B30697C1200D1F15C /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
@@ -60,10 +66,13 @@
 		7ED5A44130923C1C00C27FFB /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7ED5A7703082AA1C002851D5 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7ED7A93D308AD15300A09780 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
+		7ED7BB6530B34D5800BDE3C8 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7ED976C23066BEED001928A1 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EDAF66E30703672004AB2DC /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EE65B283077CB0C00640844 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
+		7EE9B0A130A796B400087746 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EF2F4D3308E58C3000D0D7E /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
+		7EF4298330B8C48300CEC6E7 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EF42FF4307EBA75009833B1 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EF500693082AABE00B58DE5 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
 		7EF6545C3083BF5F00BC02A5 /* Here's Hingham!.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Here's Hingham!.xcodeproj"; sourceTree = "<group>"; };
@@ -124,6 +133,16 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		7E0CE2C530A2550E0009DD60 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7E12B62830A69A6F00891209 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		7E1C24E5306BF2A70011426A /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
@@ -139,12 +158,22 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		7E2C26E130BDEC4E0010AAFB /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		7E30AFF73068488600C38046 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
 		};
 		7E33981C30926DC300BB6CCB /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7E34AA9130A60755002C1CA9 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -230,6 +259,15 @@
 				7ED5A44130923C1C00C27FFB /* Here's Hingham!.xcodeproj */,
 				7E33980E30926DC300BB6CCB /* Here's Hingham!.xcodeproj */,
 				7E89672C30938CFF00E6263A /* Here's Hingham!.xcodeproj */,
+				7E75A7FA30A13086000472C7 /* Here's Hingham!.xcodeproj */,
+				7E0CE2B730A2550E0009DD60 /* Here's Hingham!.xcodeproj */,
+				7E34AA8330A60755002C1CA9 /* Here's Hingham!.xcodeproj */,
+				7E12B61A30A69A6F00891209 /* Here's Hingham!.xcodeproj */,
+				7EE9B0A130A796B400087746 /* Here's Hingham!.xcodeproj */,
+				7ED7BB6530B34D5800BDE3C8 /* Here's Hingham!.xcodeproj */,
+				7EF4298330B8C48300CEC6E7 /* Here's Hingham!.xcodeproj */,
+				7EC08A6F30BB253D004C3E94 /* Here's Hingham!.xcodeproj */,
+				7EA7441830BCF406005E338C /* Here's Hingham!.xcodeproj */,
 			);
 			name = "Recovered References";
 			sourceTree = "<group>";
@@ -299,6 +337,11 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		7EA7442630BCF406005E338C /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		7EAC8641306D4E9B00E0375A /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
@@ -320,6 +363,11 @@
 			sourceTree = "<group>";
 		};
 		7EBF437E306FE76F00D4DAA8 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7EC08A7D30BB253D004C3E94 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -364,6 +412,11 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		7ED7BB7330B34D5800BDE3C8 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		7ED976C53066BEED001928A1 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
@@ -379,7 +432,17 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		7EE9B0AF30A796B400087746 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		7EF2F4E1308E58C3000D0D7E /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7EF4299130B8C48300CEC6E7 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -552,8 +615,16 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
+					ProductGroup = 7E12B62830A69A6F00891209 /* Products */;
+					ProjectRef = 7E12B61A30A69A6F00891209 /* Here's Hingham!.xcodeproj */;
+				},
+				{
 					ProductGroup = 7EDAF67B30703672004AB2DC /* Products */;
 					ProjectRef = 7EDAF66E30703672004AB2DC /* Here's Hingham!.xcodeproj */;
+				},
+				{
+					ProductGroup = 7EFFE17230827AB9004F56C7 /* Products */;
+					ProjectRef = 7EFFE16330827AB9004F56C7 /* Here's Hingham!.xcodeproj */;
 				},
 				{
 					ProductGroup = 7E76048030696F32001221FB /* Products */;
@@ -616,8 +687,16 @@
 					ProjectRef = 7EF95FF3308ACC0F0015E13E /* Here's Hingham!.xcodeproj */;
 				},
 				{
+					ProductGroup = 7E0CE2C530A2550E0009DD60 /* Products */;
+					ProjectRef = 7E0CE2B730A2550E0009DD60 /* Here's Hingham!.xcodeproj */;
+				},
+				{
 					ProductGroup = 7EB7D647306701010043E42A /* Products */;
 					ProjectRef = 7EB7D643306701010043E42A /* Here's Hingham!.xcodeproj */;
+				},
+				{
+					ProductGroup = 7E34AA9130A60755002C1CA9 /* Products */;
+					ProjectRef = 7E34AA8330A60755002C1CA9 /* Here's Hingham!.xcodeproj */;
 				},
 				{
 					ProductGroup = 7E4F59863069897E00DAA80D /* Products */;
@@ -656,12 +735,20 @@
 					ProjectRef = 7EBF4371306FE76F00D4DAA8 /* Here's Hingham!.xcodeproj */;
 				},
 				{
+					ProductGroup = 7E2C26E130BDEC4E0010AAFB /* Products */;
+					ProjectRef = 7E2C26D330BDEC4E0010AAFB /* Here's Hingham!.xcodeproj */;
+				},
+				{
 					ProductGroup = 7E8E5A3B3082A80C008C9069 /* Products */;
 					ProjectRef = 7E8E5A2C3082A80C008C9069 /* Here's Hingham!.xcodeproj */;
 				},
 				{
 					ProductGroup = 7EA3EE9F308A608500C366D3 /* Products */;
 					ProjectRef = 7EA3EE90308A608500C366D3 /* Here's Hingham!.xcodeproj */;
+				},
+				{
+					ProductGroup = 7ED7BB7330B34D5800BDE3C8 /* Products */;
+					ProjectRef = 7ED7BB6530B34D5800BDE3C8 /* Here's Hingham!.xcodeproj */;
 				},
 				{
 					ProductGroup = 7EBF23AA3086E8140095C433 /* Products */;
@@ -678,6 +765,10 @@
 				{
 					ProductGroup = 7ED5A44F30923C1C00C27FFB /* Products */;
 					ProjectRef = 7ED5A44130923C1C00C27FFB /* Here's Hingham!.xcodeproj */;
+				},
+				{
+					ProductGroup = 7EF4299130B8C48300CEC6E7 /* Products */;
+					ProjectRef = 7EF4298330B8C48300CEC6E7 /* Here's Hingham!.xcodeproj */;
 				},
 				{
 					ProductGroup = 7E3CA21F3082A3F40002B6A0 /* Products */;
@@ -736,6 +827,10 @@
 					ProjectRef = 7EAC8634306D4E9B00E0375A /* Here's Hingham!.xcodeproj */;
 				},
 				{
+					ProductGroup = 7EE9B0AF30A796B400087746 /* Products */;
+					ProjectRef = 7EE9B0A130A796B400087746 /* Here's Hingham!.xcodeproj */;
+				},
+				{
 					ProductGroup = 7EE65B363077CB0C00640844 /* Products */;
 					ProjectRef = 7EE65B283077CB0C00640844 /* Here's Hingham!.xcodeproj */;
 				},
@@ -756,16 +851,20 @@
 					ProjectRef = 7E91ED31306C63E8006B4B82 /* Here's Hingham!.xcodeproj */;
 				},
 				{
-					ProductGroup = 9BC500163049E34300143B1A /* Products */;
-					ProjectRef = 9BC500113049E34300143B1A /* Here's Hingham!.xcodeproj */;
+					ProductGroup = 7EC08A7D30BB253D004C3E94 /* Products */;
+					ProjectRef = 7EC08A6F30BB253D004C3E94 /* Here's Hingham!.xcodeproj */;
+				},
+				{
+					ProductGroup = 7EA7442630BCF406005E338C /* Products */;
+					ProjectRef = 7EA7441830BCF406005E338C /* Here's Hingham!.xcodeproj */;
 				},
 				{
 					ProductGroup = 7E88A64D309135DB005F2CED /* Products */;
 					ProjectRef = 7E88A63F309135DB005F2CED /* Here's Hingham!.xcodeproj */;
 				},
 				{
-					ProductGroup = 7EFFE17230827AB9004F56C7 /* Products */;
-					ProjectRef = 7EFFE16330827AB9004F56C7 /* Here's Hingham!.xcodeproj */;
+					ProductGroup = 9BC500163049E34300143B1A /* Products */;
+					ProjectRef = 9BC500113049E34300143B1A /* Here's Hingham!.xcodeproj */;
 				},
 				{
 					ProductGroup = 7EF9608B308ACE8F0015E13E /* Products */;
@@ -955,7 +1054,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_OPTIMIZATION = space;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 144;
+				CURRENT_PROJECT_VERSION = 153;
 				DEVELOPMENT_TEAM = 6Y57QV4NW5;
 				DISPLAY_P3_COLOR_SPACE_MAPPING = No;
 				ENABLE_PREVIEWS = YES;
@@ -976,7 +1075,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.68;
+				MARKETING_VERSION = 1.71;
 				PRODUCT_BUNDLE_IDENTIFIER = "cambuilt.Here-s-Hingham-";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -996,7 +1095,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_OPTIMIZATION = time;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 144;
+				CURRENT_PROJECT_VERSION = 153;
 				DEVELOPMENT_TEAM = 6Y57QV4NW5;
 				DISPLAY_P3_COLOR_SPACE_MAPPING = No;
 				ENABLE_PREVIEWS = YES;
@@ -1017,7 +1116,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.68;
+				MARKETING_VERSION = 1.71;
 				PRODUCT_BUNDLE_IDENTIFIER = "cambuilt.Here-s-Hingham-";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

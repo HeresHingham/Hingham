@@ -135,6 +135,12 @@ struct MainView: View {
               .shadow(color: .black.opacity(0.3), radius: 20)
               .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)))
               .padding(.bottom, UIDevice.current.userInterfaceIdiom == .pad ? 20 : -10)
+          } else if areasViewModel.showTriviaView == true {
+            TriviaView()
+              .frame(maxWidth: UIDevice.current.userInterfaceIdiom == .pad ? 465 : UIScreen.main.bounds.width * 0.93, minHeight: UIScreen.main.bounds.height * (areasViewModel.cardHeightMultiple - 0.2), maxHeight: UIScreen.main.bounds.height * (areasViewModel.cardHeightMultiple - 0.2))
+              .shadow(color: .black.opacity(0.3), radius: 20)
+              .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)))
+              .padding(.bottom, UIDevice.current.userInterfaceIdiom == .pad ? 20 : -10)         
           }
         }
       }
@@ -188,8 +194,8 @@ struct MainView: View {
       .onAppear(perform: {
         @AppStorage("HomeArea") var home: Int = -1
         homeAreaId = home
-        @AppStorage("ShowAreaCard") var showAreaCard: Bool = true
-        showAreaCard = showAreaCard
+        @AppStorage("ShowAreaCard") var showCard: Bool = true
+        showAreaCard = showCard
         @AppStorage("ShowHouses") var showHouse: Bool = true
         showHouses = showHouse
         @AppStorage("ShowSpecials") var showSpecial: Bool = true
@@ -361,16 +367,17 @@ extension MainView {
             .onTapGesture {
               let previewWasVisible = areasViewModel.showCardView
               areasViewModel.scrollItemId = 0
-
               if ((area.areaId == areasViewModel.selectedArea.areaId && previewWasVisible == true) || (showAreaCard == false && area.areaId != 11 && area.areaId != 12 && area.name != "More-Brewer Park")) {
-                withAnimation(.easeInOut) {
-                  if showAreaCard == false {
-                    areasViewModel.selectedArea = area
+                Task {
+                  withAnimation(.easeInOut) {
+                    if showAreaCard == false {
+                      areasViewModel.selectedArea = area
+                    }
+                    areasViewModel.distance = 0.0
+                    let span = MKCoordinateSpan(latitudeDelta: areasViewModel.zoom, longitudeDelta: areasViewModel.zoomClose)
+                    areasViewModel.mapCameraPosition = MapCameraPosition.region(MKCoordinateRegion(center: area.centerCoordinates, span: span))
+                    areasViewModel.visible = false
                   }
-                  areasViewModel.distance = 0.0
-                  let span = MKCoordinateSpan(latitudeDelta: areasViewModel.zoom, longitudeDelta: areasViewModel.zoomClose)
-                  areasViewModel.mapCameraPosition = MapCameraPosition.region(MKCoordinateRegion(center: area.centerCoordinates, span: span))
-                  areasViewModel.visible = false
                 }
                 Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { _ in
                   withAnimation(.easeInOut) {
@@ -378,15 +385,14 @@ extension MainView {
                   }
                 }
               } else {
-                Timer.scheduledTimer(withTimeInterval: 0.15, repeats: false) { _ in
+//                Timer.scheduledTimer(withTimeInterval: 0.15, repeats: false) { _ in
                   withAnimation(.easeInOut) {
-                    areasViewModel.imagePath = placesViewModel.visible == true ? "\(areasViewModel.selectedArea.shortName)/\(placesViewModel.selectedPlace.name)" : "\(areasViewModel.selectedArea.shortName)/Area"
-                    areasViewModel.imageCount = placesViewModel.visible == true ? placesViewModel.selectedPlace.imageCount : areasViewModel.selectedArea.imageCount == 0 ? 1 : areasViewModel.selectedArea.imageCount
+                    areasViewModel.imagePath = placesViewModel.visible == true ? "\(area.shortName)/\(placesViewModel.selectedPlace.name)" : "\(area.shortName)/Area"
                     areasViewModel.areaImageUrl = "\(area.shortName)/Area/0"
+                    areasViewModel.selectedArea = area
+                    placesViewModel.selectedPlace = SchemaV1.Place()
                   }
-                }
-                areasViewModel.selectedArea = area
-                placesViewModel.selectedPlace = SchemaV1.Place()
+//                }
               }
               withAnimation(.easeInOut) {
                 if showAreaCard == true || areasViewModel.isBucketPointList(area: area) == true {
@@ -507,11 +513,11 @@ extension MainView {
               }
             }
           }
-                    // SplineGenerator.generateSpline(from: areasViewModel.trailCoordinateArrays[index], segments: 30)
+          // areasViewModel.trailCoordinateArrays[index]
           if areasViewModel.cameraDistance < 12000 && areasViewModel.cameraDistance > 0 && areasViewModel.placeFilter == .Park {
             ForEach(0..<areasViewModel.trailCoordinateArrays.count, id: \.self) { index in
-              MapPolyline(coordinates: areasViewModel.trailCoordinateArrays[index])
-                  .stroke(areasViewModel.trailTypes[index] == "terrific" ? .red : colorScheme == .dark ? .white : .black, style: areasViewModel.trailLineTypes[index] == "wide" ? trailStrokeStyleWide : areasViewModel.trailLineTypes[index] == "untended" ? trailStrokeStyleUntended : trailStrokeStyleRegular)
+              MapPolyline(coordinates: SplineGenerator.generateSpline(from: areasViewModel.trailCoordinateArrays[index], segments: 30))
+                  .stroke(areasViewModel.trailLineTypes[index] == "terrific" ? .red : colorScheme == .dark ? .white : .black, style: areasViewModel.trailLineTypes[index] == "wide" ? trailStrokeStyleWide : areasViewModel.trailLineTypes[index] == "untended" ? trailStrokeStyleUntended : trailStrokeStyleRegular)
                   .mapOverlayLevel(level: .aboveLabels)
             }
             ForEach(areasViewModel.trailPoints) { trailPoint in
@@ -529,7 +535,7 @@ extension MainView {
         .ignoresSafeArea()
         .onTapGesture { position in
             if let coordinate = proxy.convert(position, from: .local) {
-              print("{\"lat\": \(coordinate.latitude - 0.00025), \"lng\": \(coordinate.longitude), \"type\": \"TrailHead\"},")
+//              print("{\"lat\": \(coordinate.latitude - 0.00025), \"lng\": \(coordinate.longitude), \"type\": \"TrailHead\"},")
             }
         }
         .onChange(of: imagery3DMode) { oldValue, newValue in
@@ -714,6 +720,17 @@ extension MainView {
       .disabled(areasViewModel.visible == true)
       
       Button {
+        Task {
+          withAnimation(.easeInOut) {
+            areasViewModel.showTriviaView = true
+          }
+        }
+      }
+      label: {
+        Label("Trivia Quiz", systemImage: "questionmark.message")
+      }
+      
+      Button {
         let urlString:String = "mailto:support@cambuilt.com?subject=Here's%20Hingham!"
         guard let url:URL = URL(string: urlString) else { return }
           
@@ -742,7 +759,7 @@ extension MainView {
         FilterButtonView(title: "Parks", imageName: "tree", type: .Park) {}
         
 //        FilterButtonView(title: "Events", imageName: "calendar", type: .None) {
-//          
+//
 //        }
 //        FilterButtonView(title: "Videos", imageName: "video", type: .None) {
 //          

@@ -55,8 +55,8 @@ class AreasViewModel: ObservableObject {
   @Published var distance: Double = 0.0
   @Published var cameraDistance: Double = 0.0
   @Published var imagePath = ""
-  @Published var imageCount = 0
   @Published var showCardView = false
+  @Published var showTriviaView = false
   @Published var showAddToBucketList = false
   @Published var iconResizePercent: Double = 0.0
   @Published var satelliteMapStyle = MapStyle.imagery(elevation: .realistic)
@@ -72,6 +72,7 @@ class AreasViewModel: ObservableObject {
   @Published var filterRegionSet = false
   @Published var filterButtonHintMode = false
   @Published var showEmptyBucketListToast = false
+//  @Published var showAnswer = false
   @Published var showTextPileExplanationToast = false
   @Published var firstParkShowing = true
   
@@ -212,6 +213,8 @@ class AreasViewModel: ObservableObject {
           return "More-Brewer" + placeImage
         } else if UIImage(named: "Kickapoo" + placeImage) != nil {
           return "Kickapoo" + placeImage
+        } else if UIImage(named: "Derby Street Shops" + placeImage) != nil {
+          return "Derby Street Shops" + placeImage
         }
       }
     } else {
@@ -219,16 +222,6 @@ class AreasViewModel: ObservableObject {
     }
     
     return imageUrl
-  }
-  
-  func showArea(_ area: SchemaV1.Area) {
-    if area.imageCount == 0 {
-      var imageCounter = 0
-      while UIImage(named: ("\(area.shortName)/Area/\(imageCounter)")) != nil {
-        imageCounter += 1
-      }
-      area.imageCount = imageCounter
-    }
   }
 }
 

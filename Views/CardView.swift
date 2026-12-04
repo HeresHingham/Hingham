@@ -109,7 +109,7 @@ extension CardView {
       GeometryReader { geometry in
         TabView(selection:$tabSelection) {
           if areasViewModel.visible == true {
-            ForEach(0..<areasViewModel.imageCount, id: \.self) { index in
+            ForEach(0..<areasViewModel.selectedArea.imageCount, id: \.self) { index in
               if areasViewModel.selectedArea.videoUrl != "" {
                 YouTubeView(videoID: areasViewModel.selectedArea.videoUrl)
                   .frame(width: geometry.size.width * 0.8, height: geometry.size.height * 0.4)
@@ -120,14 +120,14 @@ extension CardView {
                       .frame(width: geometry.size.width * 0.8, height: geometry.size.height * 0.4)
                   )
                   .tag(0)
-                } else {
-                  if UIImage(named: "\(areasViewModel.imagePath)/\(index)") != nil {
-                    Image("\(areasViewModel.imagePath)/\(index)")
-                      .resizable()
-                      .scaledToFill()
-                      .tag(index)
-                  }
+              } else {
+                if UIImage(named: "\(areasViewModel.imagePath)/\(index)") != nil {
+                  Image("\(areasViewModel.imagePath)/\(index)")
+                    .resizable()
+                    .scaledToFill()
+                    .tag(index)
                 }
+              }
             }
           } else {
             ForEach(0..<placesViewModel.selectedPlace.imageCount, id: \.self) { index in
@@ -141,7 +141,7 @@ extension CardView {
             }
           }
           
-          if placesViewModel.visible == true && areasViewModel.imageCount < 10 {
+          if placesViewModel.visible == true && areasViewModel.selectedArea.imageCount < 10 {
             ForEach(10..<15, id: \.self) { index in
               if UIImage(named: "\(areasViewModel.imagePath)/\(index)") != nil {
                 ZStack(alignment: .bottomLeading) {

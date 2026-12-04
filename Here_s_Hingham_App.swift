@@ -41,7 +41,7 @@ struct Here_s_Hingham_App: App {
   @StateObject private var areasViewModel = AreasViewModel()
   @StateObject private var placesViewModel = PlacesViewModel()
   @Environment(\.modelContext) private var modelContext
-    
+  
   var body: some Scene {
     WindowGroup {
       MainView()
@@ -54,6 +54,7 @@ struct Here_s_Hingham_App: App {
           do {
             try await Auth.auth().signIn(withEmail: "support@cambuilt.com", password: "jyzdyc-Tukrig-tyhgy4")
             loadData()
+            updatePropertyLines(address: "126 South St")
           }
           catch {
             print(error)
@@ -66,7 +67,7 @@ struct Here_s_Hingham_App: App {
   func loadData() {
     let db = Firestore.firestore()
     @AppStorage("ShowSpecial") var showSpecial: Bool = true
-              
+    
     db.collection("HinghamArea").getDocuments { queryArea, err in
       @AppStorage("HomeArea") var home: Int = -1
       var area = SchemaV1.Area()
@@ -98,7 +99,7 @@ struct Here_s_Hingham_App: App {
             areasViewModel.homeArea = area
           }
         }
-
+        
         for document in queryPlace!.documents {
           let place = SchemaV1.Place()
           place.documentID = document.documentID
@@ -181,10 +182,10 @@ struct Here_s_Hingham_App: App {
             trail.trailType = document.get("trailType") as! String
             areasViewModel.addTrail(trail)
           }
-                    
+          
           let parkPlaces: [SchemaV1.Place] = placesViewModel.places.filter({ $0.type == 8 })
           areasViewModel.trailCoordinateArrays = [[CLLocationCoordinate2D]]()
-
+          
           parkPlaces.forEach { place in
             let trails: [SchemaV1.Trail] = areasViewModel.trails.filter({ $0.placeDocId == place.documentID })
             
@@ -213,7 +214,7 @@ struct Here_s_Hingham_App: App {
         }
       }
     }
-
+    
     let query = db.collection("HinghamTour").order(by: "name")
     
     query.getDocuments { queryTour, err in
@@ -251,6 +252,46 @@ struct Here_s_Hingham_App: App {
       }
     }
   }
+  
+  func updatePropertyLines(address: String) {
+    let db = Firestore.firestore()
+        
+    db.collection("HinghamPlace").whereField("address", isEqualTo: address).getDocuments { queryPlace, err in
+      guard let documents = queryPlace?.documents else { return }
+      
+      for place:QueryDocumentSnapshot in documents {
+        let lat = place.get("locationLat") as! Double
+        let lng = place.get("locationLng") as! Double
+        
+        Task {
+          do {
+            let url = URL(string: "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=\(lng),\(lat)&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=geojson")
+            
+            let (data, _) = try await URLSession.shared.data(from: url!)
+            let parcelData = try JSONDecoder().decode(SchemaV1.MAParcelResponse.self, from: data)
+            var propertyLines = "["
+            var comma = ""
+            
+            parcelData.features.first?.geometry.coordinates[0].forEach { pair in
+              propertyLines += "\(comma){\(pair[0]), \(pair[1])}"
+              comma = ","
+            }
+            propertyLines += "]"
+            print(propertyLines)
+            
+          } catch {
+            print(error)
+          }
+        }
+        
+      }
+    }
+  }
+}
+
+enum NetworkError: Error {
+  case invalidURL
+  case invalidResponse
 }
 
 struct GroceryProduct: Codable {

@@ -13,6 +13,8 @@
 			<array>
 				<string>com.apple.maps.directionsrequest</string>
 			</array>
+			<key>UISupportsDocumentBrowser</key>
+			<string>NO</string>
 		</dict>
 	</array>
 	<key>MKDirectionsApplicationSupportedModes</key>

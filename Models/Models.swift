@@ -501,9 +501,283 @@ enum SchemaV1: VersionedSchema {
       try container.encode(lat, forKey: .lat)
     }
   }
+  
+  @Model
+  final class HinghamTrivia: Codable, Equatable {
+    enum CodingKeys: CodingKey {
+      case answers
+    }
+    
+    var answers:String = ""
+    var timestamp: Date
+    
+    required init(from decoder: Decoder) throws {
+      let container = try decoder.container(keyedBy: CodingKeys.self)
+      self.answers = try container.decode(String.self, forKey: .answers)
+      self.timestamp = Date.now
+    }
+    
+    init(answers: String) {
+      self.answers = answers
+      self.timestamp = Date.now
+    }
+    
+    func encode(to encoder: Encoder) throws {
+      var container = encoder.container(keyedBy: CodingKeys.self)
+      try container.encode(answers, forKey: .answers)
+    }
+  }
+  
+  class MAParcelResponse: Codable, ObservableObject {
+    enum CodingKeys: CodingKey {
+      case type
+      case features
+    }
+    
+    var type = "FeatureCollection"
+    var features = [MAParcelFeature()]
+
+    required init(from decoder: Decoder) throws {
+      let container = try decoder.container(keyedBy: CodingKeys.self)
+      self.type = try container.decode(String.self, forKey: .type)
+      self.features = try container.decode([MAParcelFeature].self, forKey: .features)
+    }
+    
+    init() {
+      
+    }
+    
+    func encode(to encoder: Encoder) throws {
+      var container = encoder.container(keyedBy: CodingKeys.self)
+      try container.encode(type, forKey: .type)
+    }
+  }
+  
+  class MAParcelFeature: Codable, ObservableObject {
+    enum CodingKeys: CodingKey {
+      case type
+      case id
+      case geometry
+      case properties
+    }
+    
+    var type = "Feature"
+    var id = 0
+    var geometry = MAParcelPolygon()
+    var properties = Parcel()
+    
+    required init(from decoder: Decoder) throws {
+      let container = try decoder.container(keyedBy: CodingKeys.self)
+      self.id = try container.decode(Int.self, forKey: .id)
+      self.geometry = try container.decode(MAParcelPolygon.self, forKey: .geometry)
+      self.properties = try container.decode(Parcel.self, forKey: .properties)
+    }
+    
+    init() {
+      
+    }
+    
+    func encode(to encoder: Encoder) throws {
+      var container = encoder.container(keyedBy: CodingKeys.self)
+      try container.encode(id, forKey: .id )
+    }
+  }
+  
+  class MAParcelPolygon: Codable, ObservableObject {
+    enum CodingKeys: CodingKey {
+      case type
+      case coordinates
+    }
+    
+    var type = "Polygon"
+    var coordinates = [[[0.0]]]
+    
+    required init(from decoder: Decoder) throws {
+      let container = try decoder.container(keyedBy: CodingKeys.self)
+      self.coordinates = try container.decode([[[Double]]].self, forKey: .coordinates)
+    }
+    
+    init() {
+      
+    }
+    
+    func encode(to encoder: Encoder) throws {
+      var container = encoder.container(keyedBy: CodingKeys.self)
+      try container.encode(type, forKey: .type)
+    }
+  }
+
+  class Parcel: Codable, ObservableObject {
+    
+    enum CodingKeys: CodingKey {
+      case OBJECTID
+      case MAP_PAR_ID
+      case LOC_ID
+      case POLY_TYPE
+      case MAP_NO
+      case SOURCE
+      case PLAN_ID
+      case LAST_EDIT
+      case BND_CHK
+      case NO_MATCH
+      case TOWN_ID
+      case PROP_ID
+      case BLDG_VAL
+      case LAND_VAL
+      case OTHER_VAL
+      case TOTAL_VAL
+      case FY
+      case LOT_SIZE
+      case LS_DATE
+      case LS_PRICE
+      case USE_CODE
+      case SITE_ADDR
+      case ADDR_NUM
+      case FULL_STR
+      case LOCATION
+      case CITY
+      case ZIP
+      case OWNER1
+      case OWN_ADDR
+      case OWN_CITY
+      case OWN_STATE
+      case OWN_ZIP
+      case OWN_CO
+      case LS_BOOK
+      case LS_PAGE
+      case REG_ID
+      case ZONING
+      case YEAR_BUILT
+      case BLD_AREA
+      case UNITS
+      case RES_AREA
+      case STYLE
+      case NUM_ROOMS
+      case LOT_UNITS
+      case STORIES
+      case USE_DESC
+      case TOWNID_UC
+      case GlobalID
+      case Shape__Area
+      case Shape__Length
+    }
+    
+    var OBJECTID = 0.0
+    var MAP_PAR_ID = ""
+    var LOC_ID = ""
+    var POLY_TYPE = ""
+    var MAP_NO = ""
+    var SOURCE = ""
+    var PLAN_ID:String?
+    var LAST_EDIT = 0
+    var BND_CHK:String?
+    var NO_MATCH = ""
+    var TOWN_ID = 0
+    var PROP_ID = ""
+    var BLDG_VAL = 0
+    var LAND_VAL = 0
+    var OTHER_VAL = 0
+    var TOTAL_VAL = 0
+    var FY = 0
+    var LOT_SIZE = 0.0
+    var LS_DATE = ""
+    var LS_PRICE = 0
+    var USE_CODE = ""
+    var SITE_ADDR = ""
+    var ADDR_NUM = ""
+    var FULL_STR = ""
+    var LOCATION:String?
+    var CITY = ""
+    var ZIP = ""
+    var OWNER1 = ""
+    var OWN_ADDR = ""
+    var OWN_CITY = ""
+    var OWN_STATE = ""
+    var OWN_ZIP = ""
+    var OWN_CO:String?
+    var LS_BOOK = ""
+    var LS_PAGE = ""
+    var REG_ID:String?
+    var ZONING = ""
+    var YEAR_BUILT = 0
+    var BLD_AREA = 0
+    var UNITS = 0
+    var RES_AREA = 0
+    var STYLE = ""
+    var NUM_ROOMS = 0
+    var LOT_UNITS = ""
+    var STORIES = ""
+    var USE_DESC = ""
+    var TOWNID_UC = ""
+    var GlobalID = ""
+    var Shape__Area = 0.0
+    var Shape__Length = 0.0
+    
+    required init(from decoder: Decoder) throws {
+      let container = try decoder.container(keyedBy: CodingKeys.self)
+      self.OBJECTID = try container.decode(Double.self, forKey: .OBJECTID)
+      self.MAP_PAR_ID = try container.decode(String.self, forKey: .MAP_PAR_ID)
+      self.LOC_ID = try container.decode(String.self, forKey: .LOC_ID)
+      self.POLY_TYPE = try container.decode(String.self, forKey: .POLY_TYPE)
+      self.MAP_NO = try container.decode(String.self, forKey: .MAP_NO)
+      self.SOURCE = try container.decode(String.self, forKey: .SOURCE)
+      self.PLAN_ID = try container.decodeIfPresent(String.self, forKey: .PLAN_ID)
+      self.LAST_EDIT = try container.decode(Int.self, forKey: .LAST_EDIT)
+      self.BND_CHK = try container.decodeIfPresent(String.self, forKey: .BND_CHK)
+      self.NO_MATCH = try container.decode(String.self, forKey: .NO_MATCH)
+      self.TOWN_ID = try container.decode(Int.self, forKey: .TOWN_ID)
+      self.PROP_ID = try container.decode(String.self, forKey: .PROP_ID)
+      self.BLDG_VAL = try container.decode(Int.self, forKey: .BLDG_VAL)
+      self.LAND_VAL = try container.decode(Int.self, forKey: .LAND_VAL)
+      self.OTHER_VAL = try container.decode(Int.self, forKey: .OTHER_VAL)
+      self.TOTAL_VAL = try container.decode(Int.self, forKey: .TOTAL_VAL)
+      self.FY = try container.decode(Int.self, forKey: .FY)
+      self.LOT_SIZE = try container.decode(Double.self, forKey: .LOT_SIZE)
+      self.LS_DATE = try container.decode(String.self, forKey: .LS_DATE)
+      self.LS_PRICE = try container.decode(Int.self, forKey: .LS_PRICE)
+      self.USE_CODE = try container.decode(String.self, forKey: .USE_CODE)
+      self.SITE_ADDR = try container.decode(String.self, forKey: .SITE_ADDR)
+      self.ADDR_NUM = try container.decode(String.self, forKey: .ADDR_NUM)
+      self.FULL_STR = try container.decode(String.self, forKey: .FULL_STR)
+      self.LOCATION = try container.decodeIfPresent(String.self, forKey: .LOCATION)
+      self.CITY = try container.decode(String.self, forKey: .CITY)
+      self.ZIP = try container.decode(String.self, forKey: .ZIP)
+      self.OWNER1 = try container.decode(String.self, forKey: .OWNER1)
+      self.OWN_ADDR = try container.decode(String.self, forKey: .OWN_ADDR)
+      self.OWN_CITY = try container.decode(String.self, forKey: .OWN_CITY)
+      self.OWN_STATE = try container.decode(String.self, forKey: .OWN_STATE)
+      self.OWN_ZIP = try container.decode(String.self, forKey: .OWN_ZIP)
+      self.OWN_CO = try container.decodeIfPresent(String.self, forKey: .OWN_CO)
+      self.LS_BOOK = try container.decode(String.self, forKey: .LS_BOOK)
+      self.LS_PAGE = try container.decode(String.self, forKey: .LS_PAGE)
+      self.REG_ID = try container.decodeIfPresent(String.self, forKey: .REG_ID)
+      self.ZONING = try container.decode(String.self, forKey: .ZONING)
+      self.YEAR_BUILT = try container.decode(Int.self, forKey: .YEAR_BUILT)
+      self.BLD_AREA = try container.decode(Int.self, forKey: .BLD_AREA)
+      self.UNITS = try container.decode(Int.self, forKey: .UNITS)
+      self.RES_AREA = try container.decode(Int.self, forKey: .RES_AREA)
+      self.STYLE = try container.decode(String.self, forKey: .STYLE)
+      self.NUM_ROOMS = try container.decode(Int.self, forKey: .NUM_ROOMS)
+      self.STORIES = try container.decode(String.self, forKey: .STORIES)
+      self.USE_DESC = try container.decode(String.self, forKey: .USE_DESC)
+      self.TOWNID_UC = try container.decode(String.self, forKey: .TOWNID_UC)
+      self.GlobalID = try container.decode(String.self, forKey: .GlobalID)
+      self.Shape__Area = try container.decode(Double.self, forKey: .Shape__Area)
+      self.Shape__Length = try container.decode(Double.self, forKey: .Shape__Length)
+    }
+    
+    init() {
+      
+    }
+    
+    func encode(to encoder: Encoder) throws {
+      var container = encoder.container(keyedBy: CodingKeys.self)
+      try container.encode(OBJECTID, forKey: .OBJECTID)
+    }
+  }
 }
 
-func imageNameIfSpecialIsToday(special: String, showSpecial: Bool) -> String { 
+func imageNameIfSpecialIsToday(special: String, showSpecial: Bool) -> String {
   if special != "" && showSpecial == true {
     if special.contains(",") {
       let dateFormatter = DateFormatter()
