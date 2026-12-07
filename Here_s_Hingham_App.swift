@@ -54,7 +54,7 @@ struct Here_s_Hingham_App: App {
           do {
             try await Auth.auth().signIn(withEmail: "support@cambuilt.com", password: "jyzdyc-Tukrig-tyhgy4")
             loadData()
-            updatePropertyLines(address: "126 South St")
+//            updatePropertyLines(address: "")
           }
           catch {
             print(error)
@@ -128,6 +128,7 @@ struct Here_s_Hingham_App: App {
             place.nickname = document.get("nickname") as! String
             place.notes = document.get("notes") as! String
             place.phone = document.get("phone") as! String
+            place.propertyLines = document.get("propertyLines") as! String
             place.shortName = document.get("shortName") as! String
             place.specials = document.get("specials") as! String
             place.specialNotes = document.get("specialNotes") as! String
@@ -255,35 +256,41 @@ struct Here_s_Hingham_App: App {
   
   func updatePropertyLines(address: String) {
     let db = Firestore.firestore()
+    
+    // .whereField("address", isEqualTo: address)
         
-    db.collection("HinghamPlace").whereField("address", isEqualTo: address).getDocuments { queryPlace, err in
+    db.collection("HinghamPlace").getDocuments { queryPlace, err in
       guard let documents = queryPlace?.documents else { return }
       
       for place:QueryDocumentSnapshot in documents {
-        let lat = place.get("locationLat") as! Double
-        let lng = place.get("locationLng") as! Double
-        
-        Task {
-          do {
-            let url = URL(string: "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=\(lng),\(lat)&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=geojson")
-            
-            let (data, _) = try await URLSession.shared.data(from: url!)
-            let parcelData = try JSONDecoder().decode(SchemaV1.MAParcelResponse.self, from: data)
-            var propertyLines = "["
-            var comma = ""
-            
-            parcelData.features.first?.geometry.coordinates[0].forEach { pair in
-              propertyLines += "\(comma){\(pair[0]), \(pair[1])}"
-              comma = ","
+        if let lat = place.get("locationLat") as? Double {
+          let lng = place.get("locationLng") as! Double
+          let documentId = place.documentID
+          
+          Task {
+            do {
+              let url = URL(string: "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query?geometry=\(lng),\(lat)&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=geojson")
+              
+              let (data, _) = try await URLSession.shared.data(from: url!)
+              let parcelData = try JSONDecoder().decode(SchemaV1.MAParcelResponse.self, from: data)
+              var propertyLines = "["
+              var comma = ""
+              
+              parcelData.features.first?.geometry.coordinates[0].forEach { pair in
+                propertyLines += "\(comma)[\(pair[1]), \(pair[0])]"
+                comma = ","
+              }
+              propertyLines += "]"
+              db.collection("HinghamPlace").document(documentId).updateData(["propertyLines":propertyLines]) { err in
+                if let err = err {
+                  print("Error writing document: \(err)")
+                }
+              }
+            } catch {
+              print(error)
             }
-            propertyLines += "]"
-            print(propertyLines)
-            
-          } catch {
-            print(error)
           }
         }
-        
       }
     }
   }

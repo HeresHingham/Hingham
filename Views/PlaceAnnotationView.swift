@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import MapKit
 
 struct PlaceAnnotationView: View {
   @EnvironmentObject private var areasViewModel: AreasViewModel

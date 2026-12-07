@@ -178,7 +178,7 @@ extension CardView {
       }
     }
   }
-  
+    
   private var enterButton: some View {
     let design = placesViewModel.selectedPlace.type == 6 ? Font.Design.serif : Font.Design.default
     let weight = placesViewModel.selectedPlace.type == 6 ? Font.Weight.semibold : Font.Weight.bold

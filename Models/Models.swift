@@ -45,6 +45,7 @@ enum SchemaV1: VersionedSchema {
       case nickname
       case notes
       case phone
+      case propertyLines
       case shortName
       case specialNotes
       case specials
@@ -85,6 +86,7 @@ enum SchemaV1: VersionedSchema {
     var nickname = ""
     var notes = ""
     var phone = ""
+    var propertyLines = ""
     var shortName = ""
     var specials = ""
     var specialNotes = ""
@@ -145,6 +147,7 @@ enum SchemaV1: VersionedSchema {
       self.nickname = try container.decode(String.self, forKey: .nickname)
       self.notes = try container.decode(String.self, forKey: .notes)
       self.phone = try container.decode(String.self, forKey: .phone)
+      self.propertyLines = try container.decode(String.self, forKey: .propertyLines)
       self.shortName = try container.decode(String.self, forKey: .shortName)
       self.specials = try container.decode(String.self, forKey: .specials)
       self.specialNotes = try container.decode(String.self, forKey: .specialNotes)
@@ -663,7 +666,7 @@ enum SchemaV1: VersionedSchema {
     }
     
     var OBJECTID = 0.0
-    var MAP_PAR_ID = ""
+    var MAP_PAR_ID:String?
     var LOC_ID = ""
     var POLY_TYPE = ""
     var MAP_NO = ""
@@ -680,33 +683,33 @@ enum SchemaV1: VersionedSchema {
     var TOTAL_VAL = 0
     var FY = 0
     var LOT_SIZE = 0.0
-    var LS_DATE = ""
-    var LS_PRICE = 0
+    var LS_DATE:String?
+    var LS_PRICE:Int?
     var USE_CODE = ""
     var SITE_ADDR = ""
-    var ADDR_NUM = ""
+    var ADDR_NUM:String?
     var FULL_STR = ""
     var LOCATION:String?
     var CITY = ""
-    var ZIP = ""
-    var OWNER1 = ""
-    var OWN_ADDR = ""
-    var OWN_CITY = ""
-    var OWN_STATE = ""
-    var OWN_ZIP = ""
+    var ZIP:String?
+    var OWNER1:String?
+    var OWN_ADDR:String?
+    var OWN_CITY:String?
+    var OWN_STATE:String?
+    var OWN_ZIP:String?
     var OWN_CO:String?
     var LS_BOOK = ""
     var LS_PAGE = ""
     var REG_ID:String?
-    var ZONING = ""
-    var YEAR_BUILT = 0
+    var ZONING:String?
+    var YEAR_BUILT:Int?
     var BLD_AREA = 0
     var UNITS = 0
-    var RES_AREA = 0
-    var STYLE = ""
-    var NUM_ROOMS = 0
+    var RES_AREA:Int?
+    var STYLE:String?
+    var NUM_ROOMS:Int?
     var LOT_UNITS = ""
-    var STORIES = ""
+    var STORIES:String?
     var USE_DESC = ""
     var TOWNID_UC = ""
     var GlobalID = ""
@@ -716,7 +719,7 @@ enum SchemaV1: VersionedSchema {
     required init(from decoder: Decoder) throws {
       let container = try decoder.container(keyedBy: CodingKeys.self)
       self.OBJECTID = try container.decode(Double.self, forKey: .OBJECTID)
-      self.MAP_PAR_ID = try container.decode(String.self, forKey: .MAP_PAR_ID)
+      self.MAP_PAR_ID = try container.decodeIfPresent(String.self, forKey: .MAP_PAR_ID)
       self.LOC_ID = try container.decode(String.self, forKey: .LOC_ID)
       self.POLY_TYPE = try container.decode(String.self, forKey: .POLY_TYPE)
       self.MAP_NO = try container.decode(String.self, forKey: .MAP_NO)
@@ -733,32 +736,32 @@ enum SchemaV1: VersionedSchema {
       self.TOTAL_VAL = try container.decode(Int.self, forKey: .TOTAL_VAL)
       self.FY = try container.decode(Int.self, forKey: .FY)
       self.LOT_SIZE = try container.decode(Double.self, forKey: .LOT_SIZE)
-      self.LS_DATE = try container.decode(String.self, forKey: .LS_DATE)
-      self.LS_PRICE = try container.decode(Int.self, forKey: .LS_PRICE)
+      self.LS_DATE = try container.decodeIfPresent(String.self, forKey: .LS_DATE)
+      self.LS_PRICE = try container.decodeIfPresent(Int.self, forKey: .LS_PRICE)
       self.USE_CODE = try container.decode(String.self, forKey: .USE_CODE)
       self.SITE_ADDR = try container.decode(String.self, forKey: .SITE_ADDR)
-      self.ADDR_NUM = try container.decode(String.self, forKey: .ADDR_NUM)
+      self.ADDR_NUM = try container.decodeIfPresent(String.self, forKey: .ADDR_NUM)
       self.FULL_STR = try container.decode(String.self, forKey: .FULL_STR)
       self.LOCATION = try container.decodeIfPresent(String.self, forKey: .LOCATION)
       self.CITY = try container.decode(String.self, forKey: .CITY)
-      self.ZIP = try container.decode(String.self, forKey: .ZIP)
-      self.OWNER1 = try container.decode(String.self, forKey: .OWNER1)
-      self.OWN_ADDR = try container.decode(String.self, forKey: .OWN_ADDR)
-      self.OWN_CITY = try container.decode(String.self, forKey: .OWN_CITY)
-      self.OWN_STATE = try container.decode(String.self, forKey: .OWN_STATE)
-      self.OWN_ZIP = try container.decode(String.self, forKey: .OWN_ZIP)
+      self.ZIP = try container.decodeIfPresent(String.self, forKey: .ZIP)
+      self.OWNER1 = try container.decodeIfPresent(String.self, forKey: .OWNER1)
+      self.OWN_ADDR = try container.decodeIfPresent(String.self, forKey: .OWN_ADDR)
+      self.OWN_CITY = try container.decodeIfPresent(String.self, forKey: .OWN_CITY)
+      self.OWN_STATE = try container.decodeIfPresent(String.self, forKey: .OWN_STATE)
+      self.OWN_ZIP = try container.decodeIfPresent(String.self, forKey: .OWN_ZIP)
       self.OWN_CO = try container.decodeIfPresent(String.self, forKey: .OWN_CO)
       self.LS_BOOK = try container.decode(String.self, forKey: .LS_BOOK)
       self.LS_PAGE = try container.decode(String.self, forKey: .LS_PAGE)
       self.REG_ID = try container.decodeIfPresent(String.self, forKey: .REG_ID)
-      self.ZONING = try container.decode(String.self, forKey: .ZONING)
-      self.YEAR_BUILT = try container.decode(Int.self, forKey: .YEAR_BUILT)
+      self.ZONING = try container.decodeIfPresent(String.self, forKey: .ZONING)
+      self.YEAR_BUILT = try container.decodeIfPresent(Int.self, forKey: .YEAR_BUILT)
       self.BLD_AREA = try container.decode(Int.self, forKey: .BLD_AREA)
       self.UNITS = try container.decode(Int.self, forKey: .UNITS)
-      self.RES_AREA = try container.decode(Int.self, forKey: .RES_AREA)
-      self.STYLE = try container.decode(String.self, forKey: .STYLE)
-      self.NUM_ROOMS = try container.decode(Int.self, forKey: .NUM_ROOMS)
-      self.STORIES = try container.decode(String.self, forKey: .STORIES)
+      self.RES_AREA = try container.decodeIfPresent(Int.self, forKey: .RES_AREA)
+      self.STYLE = try container.decodeIfPresent(String.self, forKey: .STYLE)
+      self.NUM_ROOMS = try container.decodeIfPresent(Int.self, forKey: .NUM_ROOMS)
+      self.STORIES = try container.decodeIfPresent(String.self, forKey: .STORIES)
       self.USE_DESC = try container.decode(String.self, forKey: .USE_DESC)
       self.TOWNID_UC = try container.decode(String.self, forKey: .TOWNID_UC)
       self.GlobalID = try container.decode(String.self, forKey: .GlobalID)

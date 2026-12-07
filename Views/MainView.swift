@@ -46,6 +46,7 @@ struct MainView: View {
   @State private var imagery3DMode = false
   @State private var trailCoordinateArrays = [[CLLocationCoordinate2D]]()
   @State private var currentDistanceDelta: Double = 100.0
+  @State private var propertyLineCoordinates = [CLLocationCoordinate2D]()
 
   @State private var trailStrokeStyleWide = StrokeStyle(
     lineWidth: 2.5,
@@ -407,7 +408,7 @@ extension MainView {
         .annotationTitles(.hidden)
       }
       MapPolygon(coordinates: hinghamCoordinates)
-        .stroke(colorScheme == .dark ? .accentTab : .accent, lineWidth: 2)
+        .stroke(colorScheme == .dark ? .accentTab : .accent, lineWidth: 1)
         .foregroundStyle(.accent.opacity(0.1))
     }
     .onChange(of: imagery3DMode) { oldValue, newValue in
@@ -507,13 +508,18 @@ extension MainView {
                           }
                         }
                       }
+                      propertyLineCoordinates = getPropertyLines(place: place)
                     }
                 }
                 .annotationTitles(.visible)
               }
             }
+            if propertyLineCoordinates.count > 0 {
+              MapPolygon(coordinates: propertyLineCoordinates)
+                .stroke(colorScheme == .dark ? .accentTab : .accent, lineWidth: 1)
+                .foregroundStyle(.accent.opacity(0.05))
+            }
           }
-          // areasViewModel.trailCoordinateArrays[index]
           if areasViewModel.cameraDistance < 12000 && areasViewModel.cameraDistance > 0 && areasViewModel.placeFilter == .Park {
             ForEach(0..<areasViewModel.trailCoordinateArrays.count, id: \.self) { index in
               MapPolyline(coordinates: SplineGenerator.generateSpline(from: areasViewModel.trailCoordinateArrays[index], segments: 30))
@@ -534,9 +540,9 @@ extension MainView {
         }
         .ignoresSafeArea()
         .onTapGesture { position in
-            if let coordinate = proxy.convert(position, from: .local) {
+//            if let coordinate = proxy.convert(position, from: .local) {
 //              print("{\"lat\": \(coordinate.latitude - 0.00025), \"lng\": \(coordinate.longitude), \"type\": \"TrailHead\"},")
-            }
+//            }
         }
         .onChange(of: imagery3DMode) { oldValue, newValue in
           mapStyle = newValue == true ? areasViewModel.satelliteMapStyle : areasViewModel.standardMapStyle
@@ -616,6 +622,22 @@ extension MainView {
         .padding()
       }
       .mapScope(mapScope)
+    
+    func getPropertyLines(place: SchemaV1.Place) -> [CLLocationCoordinate2D] {
+      if place.type == 6 && place.propertyLines != "" {
+        guard let data = place.propertyLines.data(using: .utf8),
+          let rawPairs = try? JSONDecoder().decode([[Double]].self, from: data) else {
+            return []
+          }
+
+        return rawPairs.compactMap { pair in
+          guard pair.count == 2 else { return nil }
+          return CLLocationCoordinate2D(latitude: pair[0], longitude: pair[1])
+        }
+      } else {
+        return [CLLocationCoordinate2D]()
+      }
+    }
   }
   
   private var ellipsisMenu: some View {
